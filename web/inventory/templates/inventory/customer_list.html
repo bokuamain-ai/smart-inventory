@@ -1,0 +1,18 @@
+{% extends 'inventory/base.html' %}
+{% block content %}
+<h2>Customers</h2>
+<a href="/customers/create/" class="btn">+ Add Customer</a>
+<br><br>
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+    </tr>
+    {% for c in customers %}
+    <tr>
+        <td>{{ c.name }}</td>
+        <td>{{ c.email }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

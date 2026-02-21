@@ -1,0 +1,24 @@
+{% extends 'inventory/base.html' %}
+{% block content %}
+<h2>Products</h2>
+<a href="/products/create/" class="btn">+ Add Product</a>
+<br><br>
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Price</th>
+        <th>Stock</th>
+        <th>Action</th>
+    </tr>
+    {% for p in products %}
+    <tr>
+        <td>{{ p.name }}</td>
+        <td>{{ p.category }}</td>
+        <td>{{ p.price }}</td>
+        <td>{{ p.quantity_in_stock }}</td>
+        <td><a href="/products/delete/{{ p.pk }}/" class="btn btn-red">Delete</a></td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
